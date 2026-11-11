@@ -1,0 +1,23 @@
+Case 1: Uses exactly its request (250m CPU, 256Mi memory)
+
+Nothing happens. It runs normally. It is allowed to go higher too, up to the limit.
+
+Case 2: Uses between request and limit (say 400m CPU, 400Mi memory)
+
+Still fine. This is called bursting. The Pod keeps running.
+
+Case 3: CPU goes above the limit (wants 800m)
+
+The container is throttled. It is only given 500m and runs slower. It is not killed and not restarted.
+
+Case 4: Memory goes above the limit (tries to use 600Mi)
+
+Memory cannot be throttled, so the container is OOMKilled:
+
+Exit code 137
+The kubelet restarts the container (default restartPolicy: Always)
+If it keeps happening, you get CrashLoopBackOff with growing delays between restarts
+
+Case 5: Uses less than the request (say 50m CPU, 100Mi memory)
+
+Nothing bad happens. The Pod runs fine. The only downside is that the extra reserved 200m CPU and 156Mi memory are held for this Pod and other Pods can’t use them. That is wasted capacity, not a failure.
