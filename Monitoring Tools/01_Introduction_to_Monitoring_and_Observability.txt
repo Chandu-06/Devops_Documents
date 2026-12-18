@@ -183,3 +183,494 @@ Alertmanager work.
 - 4. Grafana Fundamentals — data sources, dashboards, panels, variables, and Grafana's own alerting.
 - 5. Hands-on Project — installing Prometheus + Grafana on Kubernetes (Minikube) and building your
 first real dashboard, tied back to your log-generator pipeline.
+
+
+
+
+
+
+1..
+Redesign the existing resource utilisation dashboard using a professional, Grafana-inspired monitoring interface. Focus only on the UI and visual representation. Retain all existing backend functionality, data sources, calculations and business logic.
+
+### 1. Overall layout
+
+- Use a dark-themed dashboard with a structured grid layout.
+- Use a dark charcoal background for the dashboard and slightly lighter backgrounds for individual panels.
+- Each panel should have a thin, subtle grey border.
+- Maintain consistent spacing between all panels.
+- Avoid excessive padding, rounded corners, shadows and unnecessary decorative elements.
+- The dashboard should look compact, professional and suitable for an enterprise infrastructure monitoring application.
+
+### 2. Dashboard structure
+
+Divide the dashboard into three equally sized sections horizontally:
+
+- CPU utilisation
+- RAM utilisation
+- Pods and uptime information
+
+Each section should contain a large primary visualisation at the top and supporting numerical information below it.
+
+### 3. CPU utilisation gauge
+
+Display CPU utilisation using a large, semi-circular speedometer-style gauge.
+
+The gauge should have the following visual characteristics:
+
+- A thick, semi-circular progress arc.
+- A thin outer arc representing the different utilisation threshold ranges.
+- Green colour for normal utilisation.
+- Orange colour for warning-level utilisation.
+- Red colour for critical-level utilisation.
+- A dark grey track representing the remaining unused percentage.
+- The current utilisation should be represented by filling the progress arc proportionally.
+- Display the utilisation percentage in large, bold text inside the gauge, near the bottom centre.
+- The percentage text and progress arc should dynamically change colour based on the applicable threshold.
+- Display the title "CPU Usage" at the top-left corner of the panel.
+- Do not include a traditional speedometer needle.
+
+For example, if CPU utilisation is 3.79%, display a small green progress segment and show "3.79%" in large green text.
+
+This is only an example. Use the actual available CPU utilisation value.
+
+### 4. CPU supporting information
+
+Below the CPU gauge, display two equally sized numerical cards side by side:
+
+- CPU Used
+- CPU Total
+
+Each card should contain a small title at the top-left and a large numerical value centred within the card.
+
+For example:
+
+CPU Used: 0.606
+
+CPU Total: 16
+
+Use the actual available values and appropriate units.
+
+### 5. RAM utilisation gauge
+
+Display RAM utilisation using the same gauge design, dimensions and styling as the CPU utilisation gauge.
+
+- Display the title "RAM Usage" at the top-left.
+- Use a semi-circular progress arc with green, orange and red threshold indicators.
+- Dynamically fill the progress arc according to the actual RAM utilisation.
+- Display the percentage in large, bold text inside the gauge.
+- Dynamically change the progress arc and percentage text colour according to the utilisation threshold.
+
+For example, if RAM utilisation is 67.96% and falls within the warning threshold, display an orange progress arc covering approximately 68% of the gauge, with the percentage displayed in orange.
+
+This is an illustrative example only.
+
+### 6. RAM supporting information
+
+Below the RAM utilisation gauge, display two equally sized numerical cards:
+
+- RAM Used
+- RAM Total
+
+Display the numerical values prominently, with their respective memory units in a slightly smaller font.
+
+For example:
+
+RAM Used: 10.4 GiB
+
+RAM Total: 15.4 GiB
+
+Use the actual values and correct memory units already available in the application.
+
+### 7. Pods information
+
+The third primary panel should display the number of pods.
+
+- Display the title "Pods on node" at the top-left, or retain the existing equivalent metric label.
+- Display the pod count as a very large, bold numerical value.
+- Centre the value horizontally and vertically.
+- Use a bright blue colour for the numerical value.
+- Do not include unnecessary charts, icons or additional text.
+- Maintain the same panel height as the CPU and RAM gauge panels.
+
+For example, display "10" as the pod count. Use the actual pod count instead.
+
+### 8. Uptime information
+
+Below the pod count panel, display a full-width numerical card for uptime.
+
+- Display the title "Uptime" at the top-left.
+- Display the uptime value in large, bold green text.
+- Display the corresponding time unit next to the value using a smaller font.
+- Align this card with the CPU and RAM supporting information cards.
+
+For example, display "9.51 hours".
+
+Use the actual uptime value and its appropriate unit.
+
+### 9. Typography and colour scheme
+
+Use a clean, readable sans-serif font throughout the dashboard.
+
+Suggested colours:
+
+- Dashboard background: #181B1F
+- Panel background: #22252B
+- Panel border: #3D4148
+- Primary text: #E5E7EB
+- Secondary text: #A0A4AC
+- Normal utilisation: #56D364
+- Warning utilisation: #FF9800
+- Critical utilisation: #F44336
+- Pod count: #2196F3
+- Unused gauge track: #41454D
+
+Numerical values should be visually more prominent than panel titles and units.
+
+### 10. Responsiveness and implementation constraints
+
+- Keep all three primary panels equally sized on desktop screens.
+- Maintain consistent alignment between primary and supporting panels.
+- Allow the panels to stack appropriately on smaller screens.
+- Ensure that long values and units do not overflow their respective panels.
+- Use the existing application framework and charting library wherever possible.
+- Do not hardcode any example values.
+- Do not modify existing calculations, data collection, APIs or backend logic.
+- Retain existing threshold configurations wherever available.
+- Focus exclusively on improving the visual presentation of the existing metrics.
+
+
+
+
+2..
+Redesign the existing metrics dashboard using a professional, Grafana-inspired monitoring interface that combines numerical cards, utilisation gauges, time-series charts and bar charts.
+
+The objective is to improve the UI, readability and visual representation of the existing metrics without modifying any underlying functionality, calculations or data sources.
+
+### 1. Overall dashboard appearance
+
+- Implement a dark-themed monitoring dashboard.
+- Use a dark charcoal background with slightly lighter individual chart panels.
+- Arrange all visualisations using a structured, responsive grid layout.
+- Maintain small and consistent gaps between panels.
+- Use thin, subtle grey borders to separate individual panels.
+- Avoid excessive rounded corners, shadows, gradients and decorative elements.
+- Make efficient use of the available screen space.
+- Maintain a compact, information-rich enterprise monitoring dashboard appearance.
+- Ensure that all charts and numerical cards follow a consistent design language.
+
+### 2. Filter and selection controls
+
+At the top-left of the dashboard, provide compact dropdown filters for the available filtering options.
+
+For example:
+
+- Pod: All
+- Namespace: All
+
+These are example filter names. Retain the actual filtering options available in the application.
+
+The dropdown controls should have:
+
+- Dark grey backgrounds.
+- Small, clearly visible labels.
+- Blue or cyan label text.
+- Light-coloured selected values.
+- Small dropdown arrow indicators.
+- Consistent height and spacing.
+
+Keep the filter section compact so that it does not occupy unnecessary vertical space.
+
+### 3. Top-level dashboard layout
+
+Divide the upper portion of the dashboard into three equally sized columns.
+
+Each column should contain a primary visualisation followed by supporting information.
+
+The first column contains a utilisation gauge and numerical cards.
+
+The second column contains a time-series chart and a supporting bar chart.
+
+The third column contains a multi-series time-series chart and supporting numerical cards.
+
+All primary visualisations should have approximately the same height. Supporting panels should also maintain consistent heights and alignment.
+
+### 4. Memory utilisation gauge
+
+Use a semi-circular gauge to represent memory utilisation.
+
+- Display the panel title at the top centre.
+- Use a thick semi-circular progress arc.
+- Include a thin outer threshold indicator with green, orange and red segments.
+- Use a dark grey background track for the unused portion.
+- Display the current percentage inside the gauge using large, bold text.
+- Dynamically change the progress arc and percentage colour based on the applicable threshold.
+- Ensure the gauge is centred within the panel.
+- Do not include a speedometer needle.
+
+For example, display "0.1102%" in green when memory utilisation is very low.
+
+This percentage is only an example. Use the actual available value.
+
+### 5. Supporting numerical cards
+
+Directly below the memory utilisation gauge, display two equally sized numerical cards side by side.
+
+For example:
+
+- Used: 2.54 MiB
+- Total: 2.25 GiB
+
+Each card should contain:
+
+- A small, centred title.
+- A large, bold numerical value.
+- A slightly smaller unit displayed next to the numerical value.
+- A dark background and subtle border.
+
+Use the actual values and units provided by the application.
+
+### 6. Single-metric time-series chart
+
+Use a time-series line chart to display how a particular metric changes over time.
+
+The reference dashboard uses a "Hit rate" chart as an example.
+
+The chart should contain:
+
+- A centred panel title.
+- A thin, clearly visible coloured line.
+- A subtle, transparent area fill below the line.
+- Horizontal and vertical gridlines.
+- Time labels along the horizontal axis.
+- Metric values and appropriate units along the vertical axis.
+- A dark chart background.
+- Small, readable axis labels.
+
+For percentage-based metrics, display the vertical axis using percentage labels.
+
+For example: 0%, 20%, 40%, 60%, 80% and 100%.
+
+The chart should represent the actual historical values available in the application.
+
+### 7. Comparative bar chart
+
+Below the single-metric time-series chart, display a compact vertical bar chart for comparing related metrics.
+
+The reference dashboard uses a "Hit & Miss ratio" chart.
+
+Visual requirements:
+
+- Display the chart title at the top centre.
+- Use separate vertical bars for each category.
+- Use distinct colours to differentiate the categories.
+- For positive and negative metric categories, use green and red respectively where appropriate.
+- Display category names below the bars.
+- Display the relevant numerical scale on the vertical axis.
+- Include subtle horizontal gridlines.
+- Avoid unnecessary legends when category labels are already visible.
+- Maintain consistent bar widths and spacing.
+
+Use the existing comparable metrics rather than introducing new calculations.
+
+### 8. Multi-metric time-series chart
+
+Use a multi-series time-series chart to display two or more related metrics within the same panel.
+
+The reference dashboard uses an "Evicts & Reclaims rate" chart.
+
+Visual requirements:
+
+- Display each metric using a separate coloured line.
+- Use visually distinguishable colours, such as red and green.
+- Display a compact legend at the bottom of the chart.
+- Include horizontal and vertical gridlines.
+- Display time along the horizontal axis.
+- Display metric values along the vertical axis.
+- Support separate left and right vertical axes when the metrics have different units or significantly different value ranges.
+- Keep axis labels small but readable.
+- Ensure that all lines remain clearly distinguishable.
+
+Only use a dual-axis chart when appropriate for the existing metrics.
+
+### 9. Supporting metric totals
+
+Below the multi-series chart, display two numerical cards side by side.
+
+For example:
+
+- Evicts (total): 0
+- Reclaims (total): 70.0K
+
+Display the titles using smaller text and the numerical values using large, bold text.
+
+Support readable numerical formatting, such as K or M, where appropriate. The formatting should affect only the displayed value and should not change the underlying data.
+
+### 10. Full-width historical trend chart
+
+Below the upper dashboard section, include a full-width time-series chart spanning all three columns.
+
+The reference dashboard uses an "Items in cache" chart.
+
+Visual requirements:
+
+- Display a centred title at the top.
+- Use a bright blue or cyan line.
+- Apply a subtle, transparent blue area fill below the line.
+- Use a stepped-line representation where appropriate for metrics that change at discrete intervals.
+- Display time labels along the horizontal axis.
+- Display metric values along the vertical axis.
+- Include subtle horizontal and vertical gridlines.
+- Make the chart wider than the other visualisations to provide a clearer view of historical trends.
+- Ensure the chart automatically adjusts to the available screen width.
+
+Use the actual historical data and retain the existing sampling intervals.
+
+### 11. Side-by-side detailed monitoring charts
+
+Below the full-width historical chart, create a two-column layout.
+
+The left panel should occupy approximately 55–60% of the available width, and the right panel should occupy the remaining space.
+
+#### Left panel: Multi-series chart with statistical legend
+
+The reference dashboard uses a "Network" chart.
+
+- Display multiple related metrics using separate coloured lines.
+- Use green and yellow or orange to differentiate the series.
+- Apply subtle transparent area fills.
+- Display time along the horizontal axis.
+- Display values and appropriate units along the vertical axis.
+- Include a horizontal zero baseline when applicable.
+- For directional metrics, positive and negative visual representations may be used if they match the existing data presentation.
+
+Below the chart, include a compact tabular legend containing:
+
+- Metric name with a matching colour indicator.
+- Maximum value.
+- Average value.
+- Current value.
+- Total value, where applicable.
+
+Use blue or cyan text for the statistical column headings and light-coloured text for the values.
+
+Do not introduce new statistical calculations if they are not already supported by the application.
+
+#### Right panel: Single-series historical chart
+
+The reference dashboard uses a "Connections" chart.
+
+- Use a purple line to represent the historical metric.
+- Apply a subtle transparent purple area fill below the line.
+- Include horizontal and vertical gridlines.
+- Display timestamps along the horizontal axis.
+- Display metric values along the vertical axis.
+- Include a compact statistical legend below the chart.
+
+For example, the legend can contain maximum, average and current values when these are already available.
+
+### 12. Bottom-level comparative and multi-series charts
+
+Create another row containing two panels.
+
+The left panel should occupy approximately one-third of the available width, and the right panel should occupy approximately two-thirds.
+
+#### Left panel: Comparative ratio chart
+
+The reference dashboard uses a "Get & Set ratio" chart.
+
+- Display a vertical bar chart.
+- Use green and yellow or orange bars to distinguish categories.
+- Display category names below each bar.
+- Include appropriate percentage or numerical axis labels.
+- Use subtle horizontal gridlines.
+- Display the title at the top centre.
+
+#### Right panel: Multi-series activity chart
+
+The reference dashboard uses a "Commands" chart.
+
+- Display multiple time-series lines within the same chart.
+- Assign a distinct colour to each metric.
+- Use thin lines and subtle transparent area fills where appropriate.
+- Display timestamps along the horizontal axis.
+- Display the corresponding metric values along the vertical axis.
+- Position the legend vertically on the right side of the chart.
+- Display each metric name alongside a matching colour indicator.
+- Display the current value next to each metric name when available.
+- Keep the legend compact and properly aligned.
+
+Suggested series colours include cyan, orange, red, purple, green, yellow and blue.
+
+### 13. Chart styling standards
+
+Apply the following visual standards consistently across all charts:
+
+- Dark charcoal chart backgrounds.
+- Thin grey gridlines with low opacity.
+- Light grey axis labels.
+- Clearly distinguishable metric colours.
+- Compact, centred chart titles.
+- Thin data lines of approximately 1.5–2 pixels.
+- Subtle area fills with approximately 10–20% opacity.
+- Minimal chart animations.
+- Consistent timestamp formatting.
+- Automatically adjusted axis ranges based on the available data.
+- Appropriate units for each metric.
+- No unnecessary chart borders or decorative elements inside the plotting area.
+
+### 14. Suggested colour palette
+
+- Dashboard background: #181B1F
+- Panel background: #22252B
+- Panel border: #3D4148
+- Primary text: #E5E7EB
+- Secondary text: #A0A4AC
+- Gridlines: #41454D
+- Green: #56D364
+- Blue: #33B5F7
+- Cyan: #22D3EE
+- Orange: #FF9800
+- Yellow: #F2CC60
+- Red: #F44336
+- Purple: #A78BFA
+- Pink: #E879F9
+
+Use consistent colours for the same metric throughout the dashboard.
+
+### 15. Chart interactions
+
+Where supported by the existing charting library:
+
+- Display a tooltip when hovering over a data point.
+- Include the timestamp, metric name, value and unit in the tooltip.
+- Highlight the corresponding data point or series.
+- Allow users to show or hide individual series through the legend.
+- Maintain consistent tooltip styling across all charts.
+- Preserve the existing time-range selection and filtering functionality.
+
+### 16. Responsive behaviour
+
+- Display multiple panels side by side on large desktop screens.
+- Adjust to two columns on medium-sized screens.
+- Stack panels vertically on smaller screens.
+- Automatically resize charts according to their container dimensions.
+- Prevent overlapping axis labels, legends and numerical values.
+- Maintain consistent panel spacing and alignment.
+- Ensure the dashboard remains readable without unnecessary horizontal scrolling.
+
+### 17. Important implementation constraints
+
+- This task is strictly a UI redesign.
+- Do not modify existing backend functionality.
+- Do not modify existing APIs or data collection mechanisms.
+- Do not modify existing calculations, formulas or business logic.
+- Do not introduce new metrics solely because they appear in the reference design.
+- The metric names in this prompt are illustrative references to explain the desired visual representation.
+- Map the visualisation styles to the actual metrics available in the existing application.
+- Do not hardcode any numerical values.
+- Do not generate random or mock data.
+- Preserve the existing metric units, filtering options and threshold configurations.
+- Reuse the existing frontend framework and charting library wherever possible.
+- Ensure all visualisations remain dynamically connected to the actual application data.
+
+The final dashboard should resemble a professional Grafana-style infrastructure monitoring interface, with a compact grid layout, clear numerical indicators, utilisation gauges, historical trend charts, comparative bar charts and detailed statistical legends.
